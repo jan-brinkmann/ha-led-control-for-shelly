@@ -56,6 +56,8 @@ Plus Plug IT, Plus Plug US and Plug CN Gen3 have status LEDs. Shelly's public AP
 
 Repeat these steps for each Shelly you want to add. Devices are added manually.
 
+To update a Wi-Fi Shelly’s address or credentials, go to **Settings → Devices & services → Shelly LED Control** and choose **Reconfigure** from the entry’s three-dot menu. Leave the password field blank to keep the saved password. If you turned off login protection on the Shelly itself, select **Remove saved credentials**. Home Assistant verifies the connection settings and reloads the existing entry, preserving its entities and automations.
+
 ## Usage
 
 Open the device under **Settings → Devices & services → Shelly LED Control**. Its controls are also available in dashboards, scenes and automations.

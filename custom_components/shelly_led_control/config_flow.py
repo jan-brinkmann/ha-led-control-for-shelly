@@ -10,10 +10,16 @@ from aioshelly.exceptions import DeviceConnectionError, InvalidAuthError, RpcCal
 from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
 from homeassistant.const import CONF_DEVICE_ID, CONF_HOST, CONF_PASSWORD, CONF_USERNAME
 from homeassistant.helpers.device_registry import async_get, format_mac
-from homeassistant.helpers.selector import DeviceSelector, DeviceSelectorConfig
+from homeassistant.helpers.selector import (
+    DeviceSelector,
+    DeviceSelectorConfig,
+    TextSelector,
+    TextSelectorConfig,
+    TextSelectorType,
+)
 
 from .api import ShellyDeviceInfo, ShellyLedClient, ShellyUnsupportedDeviceError
-from .const import DOMAIN
+from .const import CONF_REMOVE_CREDENTIALS, DOMAIN
 from .wave import (
     SET_CONFIG_PARAMETER,
     ZWAVE_DOMAIN,
@@ -40,7 +46,7 @@ async def async_validate_input(
 
 
 class ShellyLedConfigFlow(ConfigFlow, domain=DOMAIN):
-    """Handle UI configuration and reauthentication for Shelly LED Control."""
+    """Handle setup, reconfiguration, and reauthentication for Shelly LED Control."""
 
     VERSION = 1
 
@@ -120,6 +126,72 @@ class ShellyLedConfigFlow(ConfigFlow, domain=DOMAIN):
                         DeviceSelectorConfig(filter={"integration": ZWAVE_DOMAIN})
                     ),
                 }
+            ),
+            errors=errors,
+        )
+
+    async def async_step_reconfigure(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Validate the Wi-Fi address and credentials before reloading the entry."""
+        entry = self._get_reconfigure_entry()
+        if CONF_DEVICE_ID in entry.data:
+            return self.async_abort(reason="reconfigure_wave_device")
+
+        errors: dict[str, str] = {}
+        host = entry.data[CONF_HOST]
+        username = entry.data.get(CONF_USERNAME, "admin")
+        remove_credentials = False
+        if user_input is not None:
+            host = user_input[CONF_HOST].strip()
+            username = user_input.get(CONF_USERNAME, username).strip() or "admin"
+            remove_credentials = user_input.get(CONF_REMOVE_CREDENTIALS, False)
+            password = None
+            if not remove_credentials:
+                password = user_input.get(CONF_PASSWORD) or entry.data.get(
+                    CONF_PASSWORD
+                )
+                password = password or None
+            try:
+                device_info = await async_validate_input(
+                    self, host, username if password is not None else None, password
+                )
+            except InvalidAuthError:
+                errors["base"] = "invalid_auth"
+            except (DeviceConnectionError, OSError, ValueError):
+                errors["base"] = "cannot_connect"
+            except (RpcCallError, ShellyUnsupportedDeviceError):
+                errors["base"] = "unsupported_device"
+            else:
+                mac = format_mac(device_info.mac)
+                await self.async_set_unique_id(mac)
+                self._abort_if_unique_id_mismatch()
+                data = dict(entry.data)
+                data.pop(CONF_USERNAME, None)
+                data.pop(CONF_PASSWORD, None)
+                data.update(self._entry_data(host, mac, username, password))
+                return self.async_update_reload_and_abort(entry, data=data)
+
+        return self.async_show_form(
+            step_id="reconfigure",
+            data_schema=self.add_suggested_values_to_schema(
+                vol.Schema(
+                    {
+                        vol.Required(CONF_HOST): str,
+                        vol.Optional(CONF_USERNAME): str,
+                        vol.Optional(CONF_PASSWORD): TextSelector(
+                            TextSelectorConfig(
+                                type=TextSelectorType.PASSWORD, autocomplete="off"
+                            )
+                        ),
+                        vol.Optional(CONF_REMOVE_CREDENTIALS, default=False): bool,
+                    }
+                ),
+                {
+                    CONF_HOST: host,
+                    CONF_USERNAME: username,
+                    CONF_REMOVE_CREDENTIALS: remove_credentials,
+                },
             ),
             errors=errors,
         )
