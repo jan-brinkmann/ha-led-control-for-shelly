@@ -6,7 +6,12 @@ from collections.abc import Mapping
 from typing import Any
 
 import voluptuous as vol
-from aioshelly.exceptions import DeviceConnectionError, InvalidAuthError, RpcCallError
+from aioshelly.exceptions import (
+    DeviceConnectionError,
+    InvalidAuthError,
+    MacAddressMismatchError,
+    RpcCallError,
+)
 from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
 from homeassistant.const import CONF_DEVICE_ID, CONF_HOST, CONF_PASSWORD, CONF_USERNAME
 from homeassistant.helpers.device_registry import async_get, format_mac
@@ -33,14 +38,18 @@ async def async_validate_input(
     host: str,
     username: str | None,
     password: str | None,
+    *,
+    expected_mac: str | None = None,
 ) -> ShellyDeviceInfo:
     """Validate user input against a Shelly and return its stable metadata.
 
+    If discovery reports a different MAC than expected_mac, raise
+    MacAddressMismatchError before authenticating.
     The temporary client is always disconnected before the config flow proceeds.
     """
     client = ShellyLedClient(flow.hass, host, username, password)
     try:
-        return await client.async_connect()
+        return await client.async_connect(expected_mac=expected_mac)
     finally:
         await client.async_disconnect()
 
@@ -133,7 +142,7 @@ class ShellyLedConfigFlow(ConfigFlow, domain=DOMAIN):
     async def async_step_reconfigure(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
-        """Validate the Wi-Fi address and credentials before reloading the entry."""
+        """Verify the Wi-Fi device before authenticating and reloading the entry."""
         entry = self._get_reconfigure_entry()
         if CONF_DEVICE_ID in entry.data:
             return self.async_abort(reason="reconfigure_wave_device")
@@ -143,6 +152,8 @@ class ShellyLedConfigFlow(ConfigFlow, domain=DOMAIN):
         username = entry.data.get(CONF_USERNAME, "admin")
         remove_credentials = False
         if user_input is not None:
+            if (expected_mac := entry.unique_id) is None:
+                return self.async_abort(reason="unique_id_mismatch")
             host = user_input[CONF_HOST].strip()
             username = user_input.get(CONF_USERNAME, username).strip() or "admin"
             remove_credentials = user_input.get(CONF_REMOVE_CREDENTIALS, False)
@@ -154,8 +165,14 @@ class ShellyLedConfigFlow(ConfigFlow, domain=DOMAIN):
                 password = password or None
             try:
                 device_info = await async_validate_input(
-                    self, host, username if password is not None else None, password
+                    self,
+                    host,
+                    username if password is not None else None,
+                    password,
+                    expected_mac=expected_mac,
                 )
+            except MacAddressMismatchError:
+                return self.async_abort(reason="unique_id_mismatch")
             except InvalidAuthError:
                 errors["base"] = "invalid_auth"
             except (DeviceConnectionError, OSError, ValueError):

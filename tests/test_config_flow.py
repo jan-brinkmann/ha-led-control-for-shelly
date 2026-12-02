@@ -1,7 +1,8 @@
 """Tests for the Shelly Status LED Control configuration flow."""
 
+from base64 import b64encode
 from dataclasses import replace
-from unittest.mock import AsyncMock, MagicMock, patch
+from unittest.mock import ANY, AsyncMock, MagicMock, patch
 
 import pytest
 from aioshelly.exceptions import DeviceConnectionError, InvalidAuthError
@@ -10,6 +11,7 @@ from homeassistant.const import CONF_DEVICE_ID, CONF_HOST, CONF_PASSWORD, CONF_U
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
 from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
 
 from custom_components.shelly_led_control.api import (
     ShellyDeviceInfo,
@@ -176,7 +178,9 @@ async def test_reconfigure_updates_existing_entry(
         assert CONF_USERNAME not in wifi_entry.data
         assert CONF_PASSWORD not in wifi_entry.data
     assert wifi_entry.state is ConfigEntryState.LOADED
-    assert validate_input.await_args.args[1:] == (host, *expected_credentials)
+    validate_input.assert_awaited_once_with(
+        ANY, host, *expected_credentials, expected_mac=TEST_MAC
+    )
     client.assert_called_once_with(hass, host, *expected_credentials)
 
 
@@ -237,6 +241,52 @@ async def test_reconfigure_rejects_different_shelly(
     assert result["type"] is FlowResultType.ABORT
     assert result["reason"] == "unique_id_mismatch"
     assert wifi_entry.data[CONF_HOST] == "192.0.2.10"
+
+
+@pytest.mark.parametrize(
+    ("discovered_mac", "expected_reason"),
+    [
+        pytest.param("AABBCCDDEE01", "unique_id_mismatch", id="different-device"),
+        pytest.param("AABBCCDDEEFF", "reconfigure_successful", id="same-device"),
+    ],
+)
+async def test_reconfigure_gen1_checks_mac_before_sending_saved_credentials(
+    hass: HomeAssistant,
+    wifi_entry: MockConfigEntry,
+    aioclient_mock: AiohttpClientMocker,
+    mock_client: MagicMock,
+    discovered_mac: str,
+    expected_reason: str,
+) -> None:
+    """Send the saved credentials only after unauthenticated Gen1 discovery matches."""
+    host = "192.0.2.11"
+    aioclient_mock.get(
+        f"http://{host}/shelly",
+        json={"type": "SHPLG-S", "mac": discovered_mac, "auth": True},
+    )
+    aioclient_mock.get(f"http://{host}/settings", json={"led_status_disable": False})
+
+    result = await wifi_entry.start_reconfigure_flow(hass)
+    with patch(
+        "custom_components.shelly_led_control.ShellyLedClient", return_value=mock_client
+    ):
+        result = await hass.config_entries.flow.async_configure(
+            result["flow_id"], {CONF_HOST: host, CONF_PASSWORD: ""}
+        )
+        await hass.async_block_till_done()
+
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == expected_reason
+    expected_requests = [("/shelly", {})]
+    if expected_reason == "reconfigure_successful":
+        auth_header = f"Basic {b64encode(b'admin:secret').decode()}"
+        expected_requests.append(("/settings", {"Authorization": auth_header}))
+        assert wifi_entry.data[CONF_HOST] == host
+    else:
+        assert wifi_entry.data[CONF_HOST] == "192.0.2.10"
+    assert [
+        (url.path, headers or {}) for _, url, _, headers in aioclient_mock.mock_calls
+    ] == expected_requests
 
 
 async def test_reconfigure_wave_aborts(hass: HomeAssistant) -> None:
