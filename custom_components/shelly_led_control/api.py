@@ -13,7 +13,12 @@ from typing import Any
 
 from aiohttp import ClientError, ClientTimeout
 from aioshelly.common import ConnectionOptions
-from aioshelly.exceptions import DeviceConnectionError, InvalidAuthError, RpcCallError
+from aioshelly.exceptions import (
+    DeviceConnectionError,
+    InvalidAuthError,
+    MacAddressMismatchError,
+    RpcCallError,
+)
 from aioshelly.rpc_device import RpcDevice, RpcUpdateType
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
@@ -332,8 +337,13 @@ class ShellyLedClient:
             raise RuntimeError("Shelly device metadata is not available")
         return self._device_info
 
-    async def async_connect(self) -> ShellyDeviceInfo:
+    async def async_connect(
+        self, *, expected_mac: str | None = None
+    ) -> ShellyDeviceInfo:
         """Identify the Shelly and find the LED controls advertised by its API.
+
+        If expected_mac is provided, check it against unauthenticated discovery
+        before making any authenticated requests.
 
         Returns:
             Stable device metadata and LED capabilities.
@@ -341,9 +351,20 @@ class ShellyLedClient:
         Raises:
             DeviceConnectionError: If the local device cannot be reached.
             InvalidAuthError: If configured credentials are rejected.
-            ShellyUnsupportedDeviceError: If no compatible LED controls exist.
+            MacAddressMismatchError: If discovery reports a different MAC address.
+            ShellyUnsupportedDeviceError: If the required MAC address or compatible
+                LED controls are unavailable.
         """
         description = await self._async_get_http_json("/shelly")
+        if expected_mac is not None:
+            discovered_mac = description.get("mac")
+            if not isinstance(discovered_mac, str) or not discovered_mac:
+                raise ShellyUnsupportedDeviceError(
+                    "Shelly did not return a MAC address"
+                )
+            if format_mac(discovered_mac) != format_mac(expected_mac):
+                raise MacAddressMismatchError("Shelly MAC does not match the entry")
+
         options = ConnectionOptions(
             self._host,
             self._username,

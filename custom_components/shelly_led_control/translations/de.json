@@ -2,7 +2,10 @@
   "config": {
     "abort": {
       "already_configured": "Dieses Shelly-Gerät ist bereits eingerichtet.",
-      "reauth_successful": "Die erneute Anmeldung war erfolgreich."
+      "reauth_successful": "Die erneute Anmeldung war erfolgreich.",
+      "reconfigure_successful": "Die Verbindungsdaten des Shelly wurden aktualisiert.",
+      "reconfigure_wave_device": "Shelly Wave-Geräte sind über Z-Wave JS verbunden. Diese Einstellungen gelten für WLAN-Shellys.",
+      "unique_id_mismatch": "Diese Adresse gehört zu einem anderen Shelly-Gerät."
     },
     "error": {
       "cannot_connect": "Verbindung mit dem Shelly-Gerät nicht möglich.",
@@ -20,6 +23,19 @@
         },
         "description": "Gib die aktuellen Shelly-Zugangsdaten für {host} ein.",
         "title": "Shelly LED Control erneut anmelden"
+      },
+      "reconfigure": {
+        "data": {
+          "host": "Hostname oder IP-Adresse",
+          "password": "Passwort",
+          "remove_credentials": "Gespeicherte Zugangsdaten entfernen",
+          "username": "Benutzername"
+        },
+        "data_description": {
+          "password": "Leer lassen, um das gespeicherte Passwort weiterzuverwenden.",
+          "remove_credentials": "Wähle diese Option, wenn du den Anmeldeschutz am Shelly deaktiviert hast."
+        },
+        "title": "Shelly-Verbindungsdaten ändern"
       },
       "user": {
         "menu_options": {

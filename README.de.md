@@ -56,6 +56,8 @@ Plus Plug IT, Plus Plug US und Plug CN Gen3 haben Status-LEDs. Die öffentlichen
 
 Wiederhole die Einrichtung für jeden weiteren Shelly. Geräte werden manuell hinzugefügt.
 
+Um die Adresse oder Zugangsdaten eines WLAN-Shellys zu ändern, öffne **Einstellungen → Geräte & Dienste → Shelly LED Control** und wähle im Drei-Punkte-Menü des Eintrags **Neu konfigurieren**. Lass das Passwortfeld leer, um das gespeicherte Passwort weiterzuverwenden. Hast du den Anmeldeschutz am Shelly deaktiviert, wähle **Gespeicherte Zugangsdaten entfernen**. Home Assistant prüft die Verbindungsdaten und lädt den bestehenden Eintrag neu. Entitäten und Automatisierungen bleiben erhalten.
+
 ## Verwendung
 
 Öffne das Gerät unter **Einstellungen → Geräte & Dienste → Shelly LED Control**. Die Bedienelemente kannst du auch in Dashboards, Szenen und Automatisierungen nutzen.

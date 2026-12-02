@@ -6,6 +6,7 @@ from datetime import timedelta
 from typing import Final
 
 DOMAIN: Final = "shelly_led_control"
+CONF_REMOVE_CREDENTIALS: Final = "remove_credentials"
 DEFAULT_ENABLED_LED_MODE: Final = "switch"
 LED_MODE_OFF: Final = "off"
 ENABLED_LED_MODES: Final = ("power", "switch")
