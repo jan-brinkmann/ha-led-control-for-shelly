@@ -8,13 +8,13 @@ import pytest
 from aioshelly.exceptions import RpcCallError
 from aioshelly.rpc_device import RpcUpdateType
 
-from custom_components.shelly_led_control.api import (
+from custom_components.led_control_for_shelly.api import (
     ShellyLedClient,
     ShellyUnsupportedDeviceError,
     led_brightness_from_config,
     switch_led_settings_from_config,
 )
-from custom_components.shelly_led_control.const import RPC_TIMEOUT
+from custom_components.led_control_for_shelly.const import RPC_TIMEOUT
 
 
 @pytest.mark.parametrize("initial_mode", ["power", "switch", "off"])

@@ -22,7 +22,7 @@
           "username": "Benutzername"
         },
         "description": "Gib die aktuellen Shelly-Zugangsdaten für {host} ein.",
-        "title": "Shelly LED Control erneut anmelden"
+        "title": "LED Control for Shelly erneut anmelden"
       },
       "reconfigure": {
         "data": {
@@ -42,7 +42,7 @@
           "wifi": "WLAN-Steckdose",
           "wave": "Wave-Steckdose (Z-Wave JS)"
         },
-        "title": "Shelly LED Control hinzufügen"
+        "title": "LED Control for Shelly hinzufügen"
       },
       "wave": {
         "data": {
@@ -63,7 +63,7 @@
           "username": "Shelly verwendet standardmäßig admin."
         },
         "description": "Verbinde dich direkt mit einer kompatiblen Shelly WLAN-Steckdose.",
-        "title": "Shelly LED Control hinzufügen"
+        "title": "LED Control for Shelly hinzufügen"
       }
     }
   },
@@ -136,5 +136,5 @@
       }
     }
   },
-  "title": "Shelly LED Control"
+  "title": "LED Control for Shelly"
 }

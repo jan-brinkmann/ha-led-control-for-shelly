@@ -1,4 +1,4 @@
-"""Tests for the Shelly Status LED Control configuration flow."""
+"""Tests for the LED Control for Shelly configuration flow."""
 
 from base64 import b64encode
 from dataclasses import replace
@@ -13,11 +13,14 @@ from homeassistant.data_entry_flow import FlowResultType
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
 
-from custom_components.shelly_led_control.api import (
+from custom_components.led_control_for_shelly.api import (
     ShellyDeviceInfo,
     ShellyUnsupportedDeviceError,
 )
-from custom_components.shelly_led_control.const import CONF_REMOVE_CREDENTIALS, DOMAIN
+from custom_components.led_control_for_shelly.const import (
+    CONF_REMOVE_CREDENTIALS,
+    DOMAIN,
+)
 
 TEST_MAC = "aa:bb:cc:dd:ee:ff"
 
@@ -60,11 +63,11 @@ async def test_user_flow_creates_entry(hass) -> None:
 
     with (
         patch(
-            "custom_components.shelly_led_control.config_flow.async_validate_input",
+            "custom_components.led_control_for_shelly.config_flow.async_validate_input",
             new=AsyncMock(return_value=device_info),
         ),
         patch(
-            "custom_components.shelly_led_control.async_setup_entry",
+            "custom_components.led_control_for_shelly.async_setup_entry",
             new=AsyncMock(return_value=True),
         ),
     ):
@@ -82,7 +85,7 @@ async def test_user_flow_creates_entry(hass) -> None:
 async def test_user_flow_reports_unreachable_device(hass) -> None:
     """Keep the form open and show an error when the device is unreachable."""
     with patch(
-        "custom_components.shelly_led_control.config_flow.async_validate_input",
+        "custom_components.led_control_for_shelly.config_flow.async_validate_input",
         new=AsyncMock(side_effect=DeviceConnectionError("unavailable")),
     ):
         result = await hass.config_entries.flow.async_init(
@@ -152,11 +155,11 @@ async def test_reconfigure_updates_existing_entry(
 
     with (
         patch(
-            "custom_components.shelly_led_control.config_flow.async_validate_input",
+            "custom_components.led_control_for_shelly.config_flow.async_validate_input",
             return_value=replace(device_info, mac="AABBCCDDEEFF"),
         ) as validate_input,
         patch(
-            "custom_components.shelly_led_control.ShellyLedClient",
+            "custom_components.led_control_for_shelly.ShellyLedClient",
             return_value=mock_client,
         ) as client,
     ):
@@ -201,7 +204,7 @@ async def test_reconfigure_reports_validation_error(
     """Keep saved settings and display an error without echoing the password."""
     result = await wifi_entry.start_reconfigure_flow(hass)
     with patch(
-        "custom_components.shelly_led_control.config_flow.async_validate_input",
+        "custom_components.led_control_for_shelly.config_flow.async_validate_input",
         side_effect=exception("connection validation failed"),
     ):
         result = await hass.config_entries.flow.async_configure(
@@ -231,7 +234,7 @@ async def test_reconfigure_rejects_different_shelly(
     """Reject a reachable Shelly whose MAC differs from the entry's unique ID."""
     result = await wifi_entry.start_reconfigure_flow(hass)
     with patch(
-        "custom_components.shelly_led_control.config_flow.async_validate_input",
+        "custom_components.led_control_for_shelly.config_flow.async_validate_input",
         return_value=replace(device_info, mac="aa:bb:cc:dd:ee:01"),
     ):
         result = await hass.config_entries.flow.async_configure(
@@ -268,7 +271,8 @@ async def test_reconfigure_gen1_checks_mac_before_sending_saved_credentials(
 
     result = await wifi_entry.start_reconfigure_flow(hass)
     with patch(
-        "custom_components.shelly_led_control.ShellyLedClient", return_value=mock_client
+        "custom_components.led_control_for_shelly.ShellyLedClient",
+        return_value=mock_client,
     ):
         result = await hass.config_entries.flow.async_configure(
             result["flow_id"], {CONF_HOST: host, CONF_PASSWORD: ""}

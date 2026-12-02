@@ -1,4 +1,4 @@
-"""Config flow for Shelly LED Control."""
+"""Config flow for LED Control for Shelly."""
 
 from __future__ import annotations
 
@@ -55,7 +55,7 @@ async def async_validate_input(
 
 
 class ShellyLedConfigFlow(ConfigFlow, domain=DOMAIN):
-    """Handle setup, reconfiguration, and reauthentication for Shelly LED Control."""
+    """Handle setup, reconfiguration, and reauthentication for the integration."""
 
     VERSION = 1
 

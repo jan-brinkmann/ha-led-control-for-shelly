@@ -14,9 +14,9 @@ from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
-from custom_components.shelly_led_control.api import night_mode_from_config
-from custom_components.shelly_led_control.const import DOMAIN
-from custom_components.shelly_led_control.coordinator import ShellyLedState
+from custom_components.led_control_for_shelly.api import night_mode_from_config
+from custom_components.led_control_for_shelly.const import DOMAIN
+from custom_components.led_control_for_shelly.coordinator import ShellyLedState
 
 TEST_MAC = "aa:bb:cc:dd:ee:ff"
 
@@ -34,7 +34,7 @@ async def _setup_entry(hass, mock_client, unique_id: str = TEST_MAC) -> MockConf
     entry.add_to_hass(hass)
 
     with patch(
-        "custom_components.shelly_led_control.ShellyLedClient",
+        "custom_components.led_control_for_shelly.ShellyLedClient",
         return_value=mock_client,
     ):
         assert await hass.config_entries.async_setup(entry.entry_id)
