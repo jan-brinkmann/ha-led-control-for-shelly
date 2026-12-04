@@ -9,7 +9,7 @@ from homeassistant.loader import async_get_integration
 from homeassistant.requirements import RequirementsManager
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
-from custom_components.shelly_led_control.const import DOMAIN
+from custom_components.led_control_for_shelly.const import DOMAIN
 
 pytestmark = pytest.mark.usefixtures("enable_custom_integrations")
 
@@ -43,7 +43,7 @@ async def test_setup_does_not_require_configured_official_shelly(
     )
     entry.add_to_hass(hass)
     with patch(
-        "custom_components.shelly_led_control.ShellyLedClient",
+        "custom_components.led_control_for_shelly.ShellyLedClient",
         return_value=mock_client,
     ):
         assert await hass.config_entries.async_setup(entry.entry_id)

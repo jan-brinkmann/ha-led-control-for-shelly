@@ -1,4 +1,4 @@
-"""State coordination for Shelly LED Control."""
+"""State coordination for LED Control for Shelly."""
 
 from __future__ import annotations
 

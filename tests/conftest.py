@@ -1,4 +1,4 @@
-"""Shared fixtures for Shelly Status LED Control tests."""
+"""Shared fixtures for LED Control for Shelly tests."""
 
 from copy import deepcopy
 from datetime import time
@@ -6,7 +6,7 @@ from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 
-from custom_components.shelly_led_control.api import ShellyDeviceInfo
+from custom_components.led_control_for_shelly.api import ShellyDeviceInfo
 
 TEST_MAC = "aa:bb:cc:dd:ee:ff"
 TEST_LED_CONFIG = {

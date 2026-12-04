@@ -1,4 +1,4 @@
-"""Set up the Shelly LED Control integration."""
+"""Set up the LED Control for Shelly integration."""
 
 from __future__ import annotations
 
@@ -48,7 +48,7 @@ type ShellyLedConfigEntry = ConfigEntry[RuntimeData]
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ShellyLedConfigEntry) -> bool:
-    """Set up Shelly LED Control from a config entry.
+    """Set up LED Control for Shelly from a config entry.
 
     Connect to the device and start the platforms supported by its LED API.
     """
@@ -94,7 +94,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ShellyLedConfigEntry) ->
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: ShellyLedConfigEntry) -> bool:
-    """Unload a Shelly LED Control config entry and its connection."""
+    """Unload a LED Control for Shelly config entry and its connection."""
     if CONF_DEVICE_ID in entry.data:
         return await hass.config_entries.async_unload_platforms(
             entry, (Platform.LIGHT,)

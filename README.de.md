@@ -1,8 +1,15 @@
 [English documentation](README.md)
 
-# Shelly LED Control
+*Bitte vergebe einen* :star: *falls du diese Integration nützlich findest!* :blush:
 
-Mit **Shelly LED Control** steuerst du die Status-LEDs kompatibler Shelly-Steckdosen in Home Assistant. Je nach Modell kannst du die Anzeige schalten, Farbe und Helligkeit einstellen oder den Nachtmodus planen. Die Integration arbeitet lokal und ergänzt die Shelly- und Z-Wave-JS-Integrationen von Home Assistant.
+# LED Control for Shelly
+
+![LED Control for Shelly Banner](docs/banner.png)
+
+[![Downloads](https://img.shields.io/github/downloads/jan-brinkmann/ha-led-control-for-shelly/total?label=downloads)](https://github.com/jan-brinkmann/ha-led-control-for-shelly/releases)
+[![Release](https://img.shields.io/github/v/release/jan-brinkmann/ha-led-control-for-shelly?label=release)](https://github.com/jan-brinkmann/ha-led-control-for-shelly/releases/latest)
+
+Mit **LED Control for Shelly** steuerst du die Status-LEDs kompatibler Shelly-Steckdosen in Home Assistant. Je nach Modell kannst du die Anzeige schalten, Farbe und Helligkeit einstellen oder den Nachtmodus planen. Die Integration arbeitet lokal und ergänzt die Shelly- und Z-Wave-JS-Integrationen von Home Assistant.
 
 ## Funktionen
 
@@ -11,11 +18,6 @@ Mit **Shelly LED Control** steuerst du die Status-LEDs kompatibler Shelly-Steckd
 - Eigene Farben und Helligkeiten für die eingeschaltete und ausgeschaltete Steckdose festlegen.
 - Nachtmodus planen, um die LED nachts zu dimmen oder auszuschalten.
 - Aktuelle LED-Helligkeit und Nachtmodus-Status anzeigen, mit Helligkeitsverlauf in Home Assistant.
-
-![Shelly LED Control Banner](docs/banner.png)
-
-[![Downloads](https://img.shields.io/github/downloads/jan-brinkmann/ha-shelly-led-control/total?label=downloads)](https://github.com/jan-brinkmann/ha-shelly-led-control/releases)
-[![Release](https://img.shields.io/github/v/release/jan-brinkmann/ha-shelly-led-control?label=release)](https://github.com/jan-brinkmann/ha-shelly-led-control/releases/latest)
 
 ## Unterstützte Geräte
 
@@ -28,39 +30,35 @@ Mit **Shelly LED Control** steuerst du die Status-LEDs kompatibler Shelly-Steckd
 
 Plus Plug IT, Plus Plug US und Plug CN Gen3 haben Status-LEDs. Die öffentlichen Shelly-APIs dokumentieren für diese Geräte keine LED-Steuerung.
 
-<!-- ha-marketplace:exclude-start -->
-
 ## Installation
 
 ### Über den Marketplace
 
-[![Shelly LED Control im Home Assistant Marketplace öffnen](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=jan-brinkmann&repository=ha-shelly-led-control&category=integration)
+[![LED Control for Shelly im Home Assistant Marketplace öffnen](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=jan-brinkmann&repository=ha-led-control-for-shelly&category=integration)
 
-1. Öffne das Repository über die Schaltfläche oben. Alternativ wähle **Einstellungen → Marketplace → Über Link hinzufügen** und gib `https://github.com/jan-brinkmann/ha-shelly-led-control` ein.
+1. Öffne das Repository über die Schaltfläche oben. Alternativ wähle **Einstellungen → Marketplace → Über Link hinzufügen** und gib `https://github.com/jan-brinkmann/ha-led-control-for-shelly` ein.
 2. Verbinde beim Hinzufügen dein GitHub-Konto, wenn der Marketplace dich dazu auffordert. Wähle **Integration**, falls der Typ abgefragt wird.
-3. Wähle auf der Seite **Shelly LED Control** die Option **Installieren**. Sobald die Integration bereit ist, öffnet Home Assistant die Einrichtung.
+3. Wähle auf der Seite **LED Control for Shelly** die Option **Installieren**. Sobald die Integration bereit ist, öffnet Home Assistant die Einrichtung.
 
 ### Manuelle Installation
 
-1. Lade das Quellcode-Archiv der [neuesten Version](https://github.com/jan-brinkmann/ha-shelly-led-control/releases/latest) herunter und entpacke es.
-2. Kopiere den Ordner `custom_components/shelly_led_control` in den Ordner `custom_components` deiner Home-Assistant-Konfiguration.
+1. Lade das Quellcode-Archiv der [neuesten Version](https://github.com/jan-brinkmann/ha-led-control-for-shelly/releases/latest) herunter und entpacke es.
+2. Kopiere den Ordner `custom_components/led_control_for_shelly` in den Ordner `custom_components` deiner Home-Assistant-Konfiguration.
 3. Starte Home Assistant neu.
-
-<!-- ha-marketplace:exclude-end -->
 
 ## Einrichtung
 
-1. Öffne **Einstellungen → Geräte & Dienste → Integration hinzufügen** und wähle **Shelly LED Control**.
+1. Öffne **Einstellungen → Geräte & Dienste → Integration hinzufügen** und wähle **LED Control for Shelly**.
 2. Gib für eine WLAN-Steckdose den lokalen Hostnamen oder die IP-Adresse ein. Wenn der Anmeldeschutz aktiv ist, gib die Zugangsdaten des Geräts ein. Der Standardbenutzername ist `admin`.
-3. Binde eine Wave-Steckdose zuerst in **Z-Wave JS** ein. Wähle dann in Shelly LED Control **Wave-Steckdose (Z-Wave JS)** und anschließend das gekoppelte Gerät.
+3. Binde eine Wave-Steckdose zuerst in **Z-Wave JS** ein. Wähle dann in LED Control for Shelly **Wave-Steckdose (Z-Wave JS)** und anschließend das gekoppelte Gerät.
 
 Wiederhole die Einrichtung für jeden weiteren Shelly. Geräte werden manuell hinzugefügt.
 
-Um die Adresse oder Zugangsdaten eines WLAN-Shellys zu ändern, öffne **Einstellungen → Geräte & Dienste → Shelly LED Control** und wähle im Drei-Punkte-Menü des Eintrags **Neu konfigurieren**. Lass das Passwortfeld leer, um das gespeicherte Passwort weiterzuverwenden. Hast du den Anmeldeschutz am Shelly deaktiviert, wähle **Gespeicherte Zugangsdaten entfernen**. Home Assistant prüft die Verbindungsdaten und lädt den bestehenden Eintrag neu. Entitäten und Automatisierungen bleiben erhalten.
+Um die Adresse oder Zugangsdaten eines WLAN-Shellys zu ändern, öffne **Einstellungen → Geräte & Dienste → LED Control for Shelly** und wähle im Drei-Punkte-Menü des Eintrags **Neu konfigurieren**. Lass das Passwortfeld leer, um das gespeicherte Passwort weiterzuverwenden. Hast du den Anmeldeschutz am Shelly deaktiviert, wähle **Gespeicherte Zugangsdaten entfernen**. Home Assistant prüft die Verbindungsdaten und lädt den bestehenden Eintrag neu. Entitäten und Automatisierungen bleiben erhalten.
 
 ## Verwendung
 
-Öffne das Gerät unter **Einstellungen → Geräte & Dienste → Shelly LED Control**. Die Bedienelemente kannst du auch in Dashboards, Szenen und Automatisierungen nutzen.
+Öffne das Gerät unter **Einstellungen → Geräte & Dienste → LED Control for Shelly**. Die Bedienelemente kannst du auch in Dashboards, Szenen und Automatisierungen nutzen.
 
 | Bedienelement | Was du damit machst |
 | --- | --- |
@@ -88,6 +86,16 @@ Wenn du auch die offizielle Shelly-Integration nutzt, zeigt Home Assistant einen
 - **Einstellungen in der Shelly-Weboberfläche geändert?** Sie werden automatisch in Home Assistant übernommen; bei verzögerter Aktualisierung kann das bis zu fünf Minuten dauern.
 
 Technische Hintergründe findest du unter [Technische Entscheidungen](docs/architecture.md) (Englisch).
+
+## Haftungsausschluss
+
+Dies ist ein unabhängiges, inoffizielles Open-Source-Projekt, das von der Community entwickelt wird.
+
+Es steht in keiner Verbindung zur Shelly Group, zum Home-Assistant-Projekt oder zur Open Home Foundation und wird von ihnen weder empfohlen noch gesponsert oder unterstützt.
+
+Diese benutzerdefinierte Integration ist eigenständig und ersetzt die offizielle Shelly-Integration für Home Assistant nicht.
+
+Alle Produktnamen und Marken gehören ihren jeweiligen Eigentümern. Die Namen „Shelly“ und „Home Assistant“ werden ausschließlich verwendet, um auf die Kompatibilität hinzuweisen und den vorgesehenen Einsatzzweck dieser Software zu beschreiben.
 
 ## Lizenz
 

@@ -22,7 +22,7 @@
           "username": "Username"
         },
         "description": "Enter the current Shelly credentials for {host}.",
-        "title": "Re-authenticate Shelly LED Control"
+        "title": "Re-authenticate LED Control for Shelly"
       },
       "reconfigure": {
         "data": {
@@ -42,7 +42,7 @@
           "wifi": "Wi-Fi plug",
           "wave": "Wave plug (Z-Wave JS)"
         },
-        "title": "Add Shelly LED Control"
+        "title": "Add LED Control for Shelly"
       },
       "wave": {
         "data": {
@@ -63,7 +63,7 @@
           "username": "Shelly uses admin by default."
         },
         "description": "Connect directly to a compatible Shelly Wi-Fi plug.",
-        "title": "Add Shelly LED Control"
+        "title": "Add LED Control for Shelly"
       }
     }
   },
@@ -136,5 +136,5 @@
       }
     }
   },
-  "title": "Shelly LED Control"
+  "title": "LED Control for Shelly"
 }

@@ -14,8 +14,8 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.entity_component import async_update_entity
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
-from custom_components.shelly_led_control.api import ShellyLedClient
-from custom_components.shelly_led_control.const import DOMAIN, RPC_TIMEOUT
+from custom_components.led_control_for_shelly.api import ShellyLedClient
+from custom_components.led_control_for_shelly.const import DOMAIN, RPC_TIMEOUT
 
 HOST = "192.0.2.10"
 MAC = "aa:bb:cc:dd:ee:ff"
@@ -77,7 +77,8 @@ async def test_rpc_models(
     entry = MockConfigEntry(domain=DOMAIN, unique_id=MAC, data={CONF_HOST: HOST})
     entry.add_to_hass(hass)
     with patch(
-        "custom_components.shelly_led_control.api.RpcDevice.create", return_value=device
+        "custom_components.led_control_for_shelly.api.RpcDevice.create",
+        return_value=device,
     ):
         assert await hass.config_entries.async_setup(entry.entry_id)
         await hass.async_block_till_done()
@@ -114,7 +115,7 @@ async def test_rpc_probe_only_continues_for_missing_method(hass, aioclient_mock)
     client = ShellyLedClient(hass, HOST, None, None)
     with (
         patch(
-            "custom_components.shelly_led_control.api.RpcDevice.create",
+            "custom_components.led_control_for_shelly.api.RpcDevice.create",
             return_value=device,
         ),
         pytest.raises(RpcCallError) as error,
@@ -217,11 +218,11 @@ async def test_wave_setup_and_intensity(hass, wave_device, product_id, firmware)
     hass.services.async_register("zwave_js", "set_config_parameter", set_parameter)
     with (
         patch(
-            "custom_components.shelly_led_control.config_flow.async_get_wave_led_parameter",
+            "custom_components.led_control_for_shelly.config_flow.async_get_wave_led_parameter",
             return_value=parameter,
         ),
         patch(
-            "custom_components.shelly_led_control.wave.async_get_wave_led_parameter",
+            "custom_components.led_control_for_shelly.wave.async_get_wave_led_parameter",
             return_value=parameter,
         ),
     ):
@@ -284,7 +285,7 @@ async def test_wave_setup_rejects_incompatible_led_control(
     set_parameter = AsyncMock()
     hass.services.async_register("zwave_js", "set_config_parameter", set_parameter)
     with patch(
-        "custom_components.shelly_led_control.config_flow.async_get_wave_led_parameter",
+        "custom_components.led_control_for_shelly.config_flow.async_get_wave_led_parameter",
         return_value=parameter,
     ):
         form = await hass.config_entries.flow.async_init(

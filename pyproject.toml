@@ -1,5 +1,5 @@
 [project]
-name = "shelly-led-control"
+name = "led-control-for-shelly"
 version = "1.0.0"
 description = "Home Assistant controls for Shelly plug status LEDs"
 requires-python = ">=3.13"
@@ -16,4 +16,4 @@ target-version = "py313"
 select = ["ASYNC", "B", "E", "F", "I", "UP"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["custom_components.shelly_led_control"]
+known-first-party = ["custom_components.led_control_for_shelly"]
