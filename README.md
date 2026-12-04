@@ -1,6 +1,13 @@
 [Deutsche Dokumentation](README.de.md)
 
+*Please leave a* :star: *if you find this integration useful!* :blush:
+
 # LED Control for Shelly
+
+![LED Control for Shelly banner](docs/banner.png)
+
+[![Downloads](https://img.shields.io/github/downloads/jan-brinkmann/ha-led-control-for-shelly/total?label=downloads)](https://github.com/jan-brinkmann/ha-led-control-for-shelly/releases)
+[![Release](https://img.shields.io/github/v/release/jan-brinkmann/ha-led-control-for-shelly?label=release)](https://github.com/jan-brinkmann/ha-led-control-for-shelly/releases/latest)
 
 **LED Control for Shelly** brings the status LED controls of compatible Shelly plugs to Home Assistant. Depending on the model, you can switch LED indication, adjust its color and brightness, or schedule night mode. The integration works locally alongside Home Assistant's Shelly and Z-Wave JS integrations.
 
@@ -12,11 +19,6 @@
 - Schedule night mode to dim the LED or turn it off at night.
 - View the current LED brightness and night-mode status, with brightness history in Home Assistant.
 
-![LED Control for Shelly banner](docs/banner.png)
-
-[![Downloads](https://img.shields.io/github/downloads/jan-brinkmann/ha-led-control-for-shelly/total?label=downloads)](https://github.com/jan-brinkmann/ha-led-control-for-shelly/releases)
-[![Release](https://img.shields.io/github/v/release/jan-brinkmann/ha-led-control-for-shelly?label=release)](https://github.com/jan-brinkmann/ha-led-control-for-shelly/releases/latest)
-
 ## Supported devices
 
 | Shelly model | Supported LED controls |
@@ -27,8 +29,6 @@
 | Wave Plug S, Wave Plug UK, Wave Plug US, Wave Outdoor Plug S, including LR variants | On/off and dimming when Z-Wave JS reports support for 0–100% on LED parameter 105. Wave Plug S requires firmware 11.04 or later, and Wave Plug UK requires 12.00 or later. |
 
 Plus Plug IT, Plus Plug US and Plug CN Gen3 have status LEDs. Shelly's public APIs for these models do not document a way to configure them.
-
-<!-- ha-marketplace:exclude-start -->
 
 ## Installation
 
@@ -45,8 +45,6 @@ Plus Plug IT, Plus Plug US and Plug CN Gen3 have status LEDs. Shelly's public AP
 1. Download and extract the source archive from the [latest release](https://github.com/jan-brinkmann/ha-led-control-for-shelly/releases/latest).
 2. Copy the `custom_components/led_control_for_shelly` folder into your Home Assistant configuration's `custom_components` folder.
 3. Restart Home Assistant.
-
-<!-- ha-marketplace:exclude-end -->
 
 ## Setup
 
