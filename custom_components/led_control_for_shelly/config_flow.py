@@ -259,7 +259,7 @@ class ShellyLedConfigFlow(ConfigFlow, domain=DOMAIN):
 
     @staticmethod
     def _user_schema(user_input: Mapping[str, Any] | None) -> vol.Schema:
-        """Return the manual setup form schema with safe defaults."""
+        """Return the Wi-Fi setup schema, prefilling only host and username."""
         values = user_input or {}
         return vol.Schema(
             {
@@ -267,19 +267,27 @@ class ShellyLedConfigFlow(ConfigFlow, domain=DOMAIN):
                 vol.Optional(
                     CONF_USERNAME, default=values.get(CONF_USERNAME, "admin")
                 ): str,
-                vol.Optional(CONF_PASSWORD, default=values.get(CONF_PASSWORD, "")): str,
+                vol.Optional(CONF_PASSWORD): TextSelector(
+                    TextSelectorConfig(
+                        type=TextSelectorType.PASSWORD, autocomplete="off"
+                    )
+                ),
             }
         )
 
     @staticmethod
     def _credentials_schema(entry_data: Mapping[str, Any]) -> vol.Schema:
-        """Return the credential-only schema used by the reauth flow."""
+        """Require a masked password and prefill the username for reauthentication."""
         return vol.Schema(
             {
                 vol.Required(
                     CONF_USERNAME, default=entry_data.get(CONF_USERNAME, "admin")
                 ): str,
-                vol.Required(CONF_PASSWORD): str,
+                vol.Required(CONF_PASSWORD): TextSelector(
+                    TextSelectorConfig(
+                        type=TextSelectorType.PASSWORD, autocomplete="off"
+                    )
+                ),
             }
         )
 
