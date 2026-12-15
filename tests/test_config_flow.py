@@ -5,6 +5,7 @@ from dataclasses import replace
 from unittest.mock import ANY, AsyncMock, MagicMock, patch
 
 import pytest
+import voluptuous as vol
 from aioshelly.exceptions import DeviceConnectionError, InvalidAuthError
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import CONF_DEVICE_ID, CONF_HOST, CONF_PASSWORD, CONF_USERNAME
@@ -48,7 +49,7 @@ def wifi_entry(hass: HomeAssistant) -> MockConfigEntry:
 
 @pytest.mark.asyncio
 async def test_user_flow_creates_entry(hass) -> None:
-    """Create a config entry after validating a supported Shelly device."""
+    """Create a config entry after receiving credentials from the Wi-Fi form."""
     device_info = ShellyDeviceInfo(
         mac=TEST_MAC,
         model="SNSW-001P16EU",
@@ -60,6 +61,15 @@ async def test_user_flow_creates_entry(hass) -> None:
         CONF_USERNAME: "admin",
         CONF_PASSWORD: "secret",
     }
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": "user"}
+    )
+
+    assert result["type"] is FlowResultType.FORM
+    assert result["step_id"] == "wifi"
+    schema = result["data_schema"]
+    assert schema.schema[CONF_PASSWORD].config["type"] == "password"
+    assert CONF_PASSWORD not in schema({CONF_HOST: user_input[CONF_HOST]})
 
     with (
         patch(
@@ -71,8 +81,8 @@ async def test_user_flow_creates_entry(hass) -> None:
             new=AsyncMock(return_value=True),
         ),
     ):
-        result = await hass.config_entries.flow.async_init(
-            DOMAIN, context={"source": "user"}, data=user_input
+        result = await hass.config_entries.flow.async_configure(
+            result["flow_id"], user_input
         )
         await hass.async_block_till_done()
 
@@ -83,19 +93,41 @@ async def test_user_flow_creates_entry(hass) -> None:
 
 @pytest.mark.asyncio
 async def test_user_flow_reports_unreachable_device(hass) -> None:
-    """Keep the form open and show an error when the device is unreachable."""
+    """Redisplay the password field without echoing the submitted password."""
+    user_input = {
+        CONF_HOST: "192.0.2.10",
+        CONF_USERNAME: "admin",
+        CONF_PASSWORD: "secret",
+    }
     with patch(
         "custom_components.led_control_for_shelly.config_flow.async_validate_input",
         new=AsyncMock(side_effect=DeviceConnectionError("unavailable")),
     ):
         result = await hass.config_entries.flow.async_init(
-            DOMAIN,
-            context={"source": "user"},
-            data={CONF_HOST: "192.0.2.10", CONF_USERNAME: "admin", CONF_PASSWORD: ""},
+            DOMAIN, context={"source": "user"}, data=user_input
         )
 
     assert result["type"] == "form"
     assert result["errors"] == {"base": "cannot_connect"}
+    schema = result["data_schema"]
+    fields = {field.schema: field for field in schema.schema}
+    assert schema.schema[CONF_PASSWORD].config["type"] == "password"
+    assert fields[CONF_PASSWORD].description is None
+    assert CONF_PASSWORD not in schema({CONF_HOST: user_input[CONF_HOST]})
+
+
+async def test_reauth_password_field(
+    hass: HomeAssistant, wifi_entry: MockConfigEntry
+) -> None:
+    """Require a masked password when reauthenticating a Wi-Fi device."""
+    result = await wifi_entry.start_reauth_flow(hass)
+
+    assert result["type"] is FlowResultType.FORM
+    assert result["step_id"] == "reauth_confirm"
+    schema = result["data_schema"]
+    assert schema.schema[CONF_PASSWORD].config["type"] == "password"
+    with pytest.raises(vol.Invalid, match="required key not provided"):
+        schema({CONF_USERNAME: "admin"})
 
 
 @pytest.mark.parametrize(
