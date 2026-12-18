@@ -6,8 +6,12 @@
 
 ![LED Control for Shelly banner](docs/banner.png)
 
-[![Downloads](https://img.shields.io/github/downloads/jan-brinkmann/ha-led-control-for-shelly/total?label=downloads)](https://github.com/jan-brinkmann/ha-led-control-for-shelly/releases)
-[![Release](https://img.shields.io/github/v/release/jan-brinkmann/ha-led-control-for-shelly?label=release)](https://github.com/jan-brinkmann/ha-led-control-for-shelly/releases/latest)
+[![Listed in the Home Assistant Marketplace catalog](https://img.shields.io/badge/Marketplace-In%20catalog-2e7d32?logo=homeassistant&logoColor=white)](https://github.com/hacs/default/pull/15805)
+[![Latest release](https://img.shields.io/github/v/release/jan-brinkmann/ha-led-control-for-shelly?label=release)](https://github.com/jan-brinkmann/ha-led-control-for-shelly/releases/latest)
+[![Total downloads](https://img.shields.io/github/downloads/jan-brinkmann/ha-led-control-for-shelly/total?label=downloads)](https://github.com/jan-brinkmann/ha-led-control-for-shelly/releases)
+![Commits since the latest release](https://img.shields.io/github/commits-since/jan-brinkmann/ha-led-control-for-shelly/latest)
+[![Monthly commit activity](https://img.shields.io/github/commit-activity/m/jan-brinkmann/ha-led-control-for-shelly)](https://github.com/jan-brinkmann/ha-led-control-for-shelly/commits/main)
+[![Marketplace validation status](https://github.com/jan-brinkmann/ha-led-control-for-shelly/actions/workflows/validate.yml/badge.svg)](https://github.com/jan-brinkmann/ha-led-control-for-shelly/actions/workflows/validate.yml)
 
 **LED Control for Shelly** brings the status LED controls of compatible Shelly plugs to Home Assistant. Depending on the model, you can switch LED indication, adjust its color and brightness, or schedule night mode. The integration works locally alongside Home Assistant's Shelly and Z-Wave JS integrations.
 
@@ -30,15 +34,20 @@
 
 Plus Plug IT, Plus Plug US and Plug CN Gen3 have status LEDs. Shelly's public APIs for these models do not document a way to configure them.
 
+<!-- ha-marketplace:exclude-start -->
+
 ## Installation
 
-### With Marketplace
+### Through the Marketplace
+
+LED Control for Shelly is available in the Marketplace catalog. You can install it without connecting a GitHub account.
 
 [![Open LED Control for Shelly in the Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=jan-brinkmann&repository=ha-led-control-for-shelly&category=integration)
 
-1. Use the button above to open the repository. You can also add it via **Settings → Marketplace → Add from link** using `https://github.com/jan-brinkmann/ha-led-control-for-shelly`.
-2. When adding the repository, connect your GitHub account if prompted. If asked for the repository type, choose **Integration**.
-3. Select **Install** on the **LED Control for Shelly** page. Home Assistant opens the setup when the integration is ready.
+1. In Home Assistant, open **Settings → Marketplace** and search for **LED Control for Shelly**.
+2. Open **LED Control for Shelly**, select **Install**, and confirm the installation. Restart Home Assistant if prompted.
+
+If you previously added LED Control for Shelly from a link, the Marketplace automatically switches to the catalog entry.
 
 ### Manual installation
 
@@ -46,9 +55,11 @@ Plus Plug IT, Plus Plug US and Plug CN Gen3 have status LEDs. Shelly's public AP
 2. Copy the `custom_components/led_control_for_shelly` folder into your Home Assistant configuration's `custom_components` folder.
 3. Restart Home Assistant.
 
+<!-- ha-marketplace:exclude-end -->
+
 ## Setup
 
-1. Open **Settings → Devices & services → Add integration** and select **LED Control for Shelly**.
+1. If the Marketplace opens the setup dialog after installation, continue with the instructions for your device below. Otherwise, open **Settings → Devices & services → Add integration** and select **LED Control for Shelly**.
 2. For a Wi-Fi plug, enter its local hostname or IP address. Enter the device credentials if login protection is enabled. The default username is `admin`.
 3. For a Wave plug, first pair it with **Z-Wave JS**. Then choose **Wave plug (Z-Wave JS)** in LED Control for Shelly and select the paired device.
 
@@ -99,4 +110,11 @@ All product names and trademarks belong to their respective owners. The names "S
 
 ## License
 
-Released under the [MIT License](LICENSE).
+This project is released under the [MIT License](LICENSE). In particular, the
+license permits private and commercial use, modification, further development,
+and redistribution. The copyright notice and license text must be retained in
+copies or substantial portions of the software.
+
+Parts of this project were created with the assistance of generative AI,
+including OpenAI Codex, and subsequently reviewed and revised by a human. This
+does not impose any additional restrictions beyond the MIT License.
