@@ -6,8 +6,12 @@
 
 ![LED Control for Shelly Banner](docs/banner.png)
 
-[![Downloads](https://img.shields.io/github/downloads/jan-brinkmann/ha-led-control-for-shelly/total?label=downloads)](https://github.com/jan-brinkmann/ha-led-control-for-shelly/releases)
-[![Release](https://img.shields.io/github/v/release/jan-brinkmann/ha-led-control-for-shelly?label=release)](https://github.com/jan-brinkmann/ha-led-control-for-shelly/releases/latest)
+[![Im Katalog des Home-Assistant-Marketplace gelistet](https://img.shields.io/badge/Marketplace-Im%20Katalog-2e7d32?logo=homeassistant&logoColor=white)](https://github.com/hacs/default/pull/15805)
+[![Aktuelles Release](https://img.shields.io/github/v/release/jan-brinkmann/ha-led-control-for-shelly?label=release)](https://github.com/jan-brinkmann/ha-led-control-for-shelly/releases/latest)
+[![Downloads insgesamt](https://img.shields.io/github/downloads/jan-brinkmann/ha-led-control-for-shelly/total?label=downloads)](https://github.com/jan-brinkmann/ha-led-control-for-shelly/releases)
+![Commits seit dem letzten Release](https://img.shields.io/github/commits-since/jan-brinkmann/ha-led-control-for-shelly/latest)
+[![Monatliche Commit-Aktivität](https://img.shields.io/github/commit-activity/m/jan-brinkmann/ha-led-control-for-shelly)](https://github.com/jan-brinkmann/ha-led-control-for-shelly/commits/main)
+[![Status der Marketplace-Validierung](https://github.com/jan-brinkmann/ha-led-control-for-shelly/actions/workflows/validate.yml/badge.svg)](https://github.com/jan-brinkmann/ha-led-control-for-shelly/actions/workflows/validate.yml)
 
 Mit **LED Control for Shelly** steuerst du die Status-LEDs kompatibler Shelly-Steckdosen in Home Assistant. Je nach Modell kannst du die Anzeige schalten, Farbe und Helligkeit einstellen oder den Nachtmodus planen. Die Integration arbeitet lokal und ergänzt die Shelly- und Z-Wave-JS-Integrationen von Home Assistant.
 
@@ -30,15 +34,20 @@ Mit **LED Control for Shelly** steuerst du die Status-LEDs kompatibler Shelly-St
 
 Plus Plug IT, Plus Plug US und Plug CN Gen3 haben Status-LEDs. Die öffentlichen Shelly-APIs dokumentieren für diese Geräte keine LED-Steuerung.
 
+<!-- ha-marketplace:exclude-start -->
+
 ## Installation
 
 ### Über den Marketplace
 
+LED Control for Shelly ist im Marketplace-Katalog verfügbar. Du kannst die Integration ohne GitHub-Anmeldung installieren.
+
 [![LED Control for Shelly im Home Assistant Marketplace öffnen](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=jan-brinkmann&repository=ha-led-control-for-shelly&category=integration)
 
-1. Öffne das Repository über die Schaltfläche oben. Alternativ wähle **Einstellungen → Marketplace → Über Link hinzufügen** und gib `https://github.com/jan-brinkmann/ha-led-control-for-shelly` ein.
-2. Verbinde beim Hinzufügen dein GitHub-Konto, wenn der Marketplace dich dazu auffordert. Wähle **Integration**, falls der Typ abgefragt wird.
-3. Wähle auf der Seite **LED Control for Shelly** die Option **Installieren**. Sobald die Integration bereit ist, öffnet Home Assistant die Einrichtung.
+1. Öffne in Home Assistant **Einstellungen → Marketplace** und suche nach **LED Control for Shelly**.
+2. Öffne **LED Control for Shelly**, wähle **Installieren** und bestätige die Installation. Wenn Home Assistant einen Neustart anfordert, führe ihn aus.
+
+Wenn du LED Control for Shelly bereits per Link hinzugefügt hast, verwendet der Marketplace dafür automatisch den Katalogeintrag.
 
 ### Manuelle Installation
 
@@ -46,9 +55,11 @@ Plus Plug IT, Plus Plug US und Plug CN Gen3 haben Status-LEDs. Die öffentlichen
 2. Kopiere den Ordner `custom_components/led_control_for_shelly` in den Ordner `custom_components` deiner Home-Assistant-Konfiguration.
 3. Starte Home Assistant neu.
 
+<!-- ha-marketplace:exclude-end -->
+
 ## Einrichtung
 
-1. Öffne **Einstellungen → Geräte & Dienste → Integration hinzufügen** und wähle **LED Control for Shelly**.
+1. Wenn der Marketplace nach der Installation den Einrichtungsdialog öffnet, fahre mit den folgenden Schritten für dein Gerät fort. Andernfalls öffne **Einstellungen → Geräte & Dienste → Integration hinzufügen** und wähle **LED Control for Shelly**.
 2. Gib für eine WLAN-Steckdose den lokalen Hostnamen oder die IP-Adresse ein. Wenn der Anmeldeschutz aktiv ist, gib die Zugangsdaten des Geräts ein. Der Standardbenutzername ist `admin`.
 3. Binde eine Wave-Steckdose zuerst in **Z-Wave JS** ein. Wähle dann in LED Control for Shelly **Wave-Steckdose (Z-Wave JS)** und anschließend das gekoppelte Gerät.
 
@@ -99,4 +110,11 @@ Alle Produktnamen und Marken gehören ihren jeweiligen Eigentümern. Die Namen �
 
 ## Lizenz
 
-Veröffentlicht unter der [MIT-Lizenz](LICENSE).
+Dieses Projekt wird unter der [MIT-Lizenz](LICENSE) veröffentlicht. Sie erlaubt
+insbesondere die private und kommerzielle Nutzung, Änderung, Weiterentwicklung und
+Weitergabe. Bei Kopien oder wesentlichen Teilen der Software müssen der
+Copyright-Hinweis und der Lizenztext erhalten bleiben.
+
+Teile dieses Projekts wurden mit Unterstützung generativer KI, darunter OpenAI
+Codex, erstellt und anschließend menschlich geprüft und weiterbearbeitet. Daraus
+entstehen keine zusätzlichen Einschränkungen gegenüber der MIT-Lizenz.
