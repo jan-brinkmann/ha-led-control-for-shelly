@@ -7,11 +7,11 @@
 ![LED Control for Shelly Banner](docs/banner.png)
 
 [![Im Katalog des Home-Assistant-Marketplace gelistet](https://img.shields.io/badge/Marketplace-Im%20Katalog-2e7d32?logo=homeassistant&logoColor=white)](https://github.com/hacs/default/pull/15805)
+[![Gemeldete Home-Assistant-Installationen](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fanalytics.home-assistant.io%2Fcustom_integrations.json&query=%24.led_control_for_shelly.total&label=Nutzung&suffix=%20Installationen&logo=homeassistant&logoColor=white&cacheSeconds=15600)](https://analytics.home-assistant.io/integrations/)
 [![Aktuelles Release](https://img.shields.io/github/v/release/jan-brinkmann/ha-led-control-for-shelly?label=release)](https://github.com/jan-brinkmann/ha-led-control-for-shelly/releases/latest)
-[![Downloads insgesamt](https://img.shields.io/github/downloads/jan-brinkmann/ha-led-control-for-shelly/total?label=downloads)](https://github.com/jan-brinkmann/ha-led-control-for-shelly/releases)
 ![Commits seit dem letzten Release](https://img.shields.io/github/commits-since/jan-brinkmann/ha-led-control-for-shelly/latest)
 [![Monatliche Commit-Aktivität](https://img.shields.io/github/commit-activity/m/jan-brinkmann/ha-led-control-for-shelly)](https://github.com/jan-brinkmann/ha-led-control-for-shelly/commits/main)
-[![Status der Marketplace-Validierung](https://github.com/jan-brinkmann/ha-led-control-for-shelly/actions/workflows/validate.yml/badge.svg)](https://github.com/jan-brinkmann/ha-led-control-for-shelly/actions/workflows/validate.yml)
+[![Status der Marketplace-Validierung](https://img.shields.io/github/actions/workflow/status/jan-brinkmann/ha-led-control-for-shelly/validate.yml?branch=main&label=Validate&logo=github&logoColor=white)](https://github.com/jan-brinkmann/ha-led-control-for-shelly/actions/workflows/validate.yml)
 
 Mit **LED Control for Shelly** steuerst du die Status-LEDs kompatibler Shelly-Steckdosen in Home Assistant. Je nach Modell kannst du die Anzeige schalten, Farbe und Helligkeit einstellen oder den Nachtmodus planen. Die Integration arbeitet lokal und ergänzt die Shelly- und Z-Wave-JS-Integrationen von Home Assistant.
 

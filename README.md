@@ -7,11 +7,11 @@
 ![LED Control for Shelly banner](docs/banner.png)
 
 [![Listed in the Home Assistant Marketplace catalog](https://img.shields.io/badge/Marketplace-In%20catalog-2e7d32?logo=homeassistant&logoColor=white)](https://github.com/hacs/default/pull/15805)
+[![Reported Home Assistant installations](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fanalytics.home-assistant.io%2Fcustom_integrations.json&query=%24.led_control_for_shelly.total&label=usage&suffix=%20installs&logo=homeassistant&logoColor=white&cacheSeconds=15600)](https://analytics.home-assistant.io/integrations/)
 [![Latest release](https://img.shields.io/github/v/release/jan-brinkmann/ha-led-control-for-shelly?label=release)](https://github.com/jan-brinkmann/ha-led-control-for-shelly/releases/latest)
-[![Total downloads](https://img.shields.io/github/downloads/jan-brinkmann/ha-led-control-for-shelly/total?label=downloads)](https://github.com/jan-brinkmann/ha-led-control-for-shelly/releases)
 ![Commits since the latest release](https://img.shields.io/github/commits-since/jan-brinkmann/ha-led-control-for-shelly/latest)
 [![Monthly commit activity](https://img.shields.io/github/commit-activity/m/jan-brinkmann/ha-led-control-for-shelly)](https://github.com/jan-brinkmann/ha-led-control-for-shelly/commits/main)
-[![Marketplace validation status](https://github.com/jan-brinkmann/ha-led-control-for-shelly/actions/workflows/validate.yml/badge.svg)](https://github.com/jan-brinkmann/ha-led-control-for-shelly/actions/workflows/validate.yml)
+[![Marketplace validation status](https://img.shields.io/github/actions/workflow/status/jan-brinkmann/ha-led-control-for-shelly/validate.yml?branch=main&label=Validate&logo=github&logoColor=white)](https://github.com/jan-brinkmann/ha-led-control-for-shelly/actions/workflows/validate.yml)
 
 **LED Control for Shelly** brings the status LED controls of compatible Shelly plugs to Home Assistant. Depending on the model, you can switch LED indication, adjust its color and brightness, or schedule night mode. The integration works locally alongside Home Assistant's Shelly and Z-Wave JS integrations.
 
